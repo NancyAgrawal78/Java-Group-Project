@@ -1,0 +1,31 @@
+import java.util.Scanner;
+public class Main{
+    static class Participant{
+        int id;
+        String name;
+        Participant(int id, String name){
+            this.id = id;
+            this.name = name;
+        }
+    }
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("kitne Participant hai");
+        int n = sc.nextInt();
+        sc.nextLine();
+        Participant[] list = new Participant[n];
+        for(int i=0; i<n; i++){
+            System.out.print("\n" + (i+1) + "id daalo");
+            int id = sc.nextInt();
+            sc.nextLine();
+            System.out.print("name daalo");
+            String name = sc.nextLine();
+            list[i] = new Participant(id,name);
+        }
+        System.out.println("\n Final Participation List");
+        for(int i=0; i<n; i++){
+            System.out.println(list[i].id + "-" + list[i].name);
+        }
+        sc.close();
+    }
+}
