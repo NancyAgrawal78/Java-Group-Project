@@ -1,0 +1,88 @@
+import java.util.Scanner;
+
+class z {
+
+    static class Participant {
+        int id;
+        String name;
+        // Member 2: score fields
+        int round1, round2, round3;
+        int timeTaken; // in seconds
+
+        Participant(int id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+    }
+
+    // reads one score and validates it (0 to 50)
+    static int readScore(Scanner sc, String roundName) {
+        int score;
+        while (true) {
+            System.out.print("Enter " + roundName + " score (0-50): ");
+            score = sc.nextInt();
+            sc.nextLine();
+
+            if (score < 0) {
+                System.out.println("Warning: Score cannot be negative! Try again.");
+            } else if (score > 50) {
+                System.out.println("Warning: Score cannot be more than 50! Try again.");
+            } else {
+                return score; // valid
+            }
+        }
+    }
+
+    // reads total time and validates it
+    static int readTime(Scanner sc) {
+        int time;
+        while (true) {
+            System.out.print("Enter total time taken (in seconds): ");
+            time = sc.nextInt();
+            sc.nextLine();
+
+            if (time <= 0) {
+                System.out.println("Warning: Time must be greater than 0! Try again.");
+            } else {
+                return time;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Kitne Participant hai: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        Participant[] list = new Participant[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nParticipant " + (i + 1));
+            System.out.print("id daalo: ");
+            int id = sc.nextInt();
+            sc.nextLine();
+            System.out.print("name daalo: ");
+            String name = sc.nextLine();
+
+            list[i] = new Participant(id, name);
+
+            // score entry + validation
+            list[i].round1 = readScore(sc, "Round 1");
+            list[i].round2 = readScore(sc, "Round 2");
+            list[i].round3 = readScore(sc, "Round 3");
+            list[i].timeTaken = readTime(sc);
+        }
+
+        System.out.println("\nFinal Participation List");
+        for (int i = 0; i < n; i++) {
+            System.out.println(list[i].id + "-" + list[i].name
+                    + " | R1: " + list[i].round1
+                    + " | R2: " + list[i].round2
+                    + " | R3: " + list[i].round3
+                    + " | Time: " + list[i].timeTaken + "s");
+        }
+        sc.close();
+    }
+}
