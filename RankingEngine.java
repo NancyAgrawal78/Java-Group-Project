@@ -13,7 +13,7 @@ public class RankingEngine{
     for(int i = 0; i < n; i++){
      System.out.println("\nStudent" +" "+ (i+1) +" "+ "details");
      System.out.println("Name: ");
-      name[i] = sc.next();
+      names[i] = sc.next();
      System.out.println("Round 1 marks: ");
       r1[i] = sc.nextInt();
 
