@@ -1,5 +1,5 @@
 import java.util.Scanner;
-public class Simplerank{
+public class RankingEngine{
   public static void main(String[] args){
     Scanner sc = new Scanner(System.in);
     System.out.print("Student no."+"-");
