@@ -1,53 +1,49 @@
-class RankingEngine{
-  static int calculateTotal(Participant p){
-    return p.round1 + p.round2 + p.round3;
-  }
-  static void sortParticipants(Participant[] list){
-    for(int i = 0; i < list.length - 1; i++){
-      for(int j = 0; j < list.length - 1 - i; i++){
-        int total1 = calculateTotal(list[j]);
-        int total2 = calculateTotal(list[j+1]);
-                if (total1 < total2) {
-                    Participant temp = list[j];
-                    list[j] = list[j + 1];
-                    list[j + 1] = temp;
-                }
-                else if (total1 == total2 &&
-                         list[j].timeTaken > list[j + 1].timeTaken) {
-                    Participant temp = list[j];
-                    list[j] = list[j + 1];
-                    list[j + 1] = temp;
-                }
-            }
-        }
+import java.util.Scanner;
+public class Simplerank{
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Student no."+"-");
+    int n = sc.nextInt();
+    
+    String[] names = new String[n];
+    int[] r1 = new int[n];
+    int[] r2 = new int[n];
+    int[] r3 = new int[n];
+    int[] total = new int[n];
+    for(int i = 0; i < n; i++){
+     System.out.println("\nStudent" +" "+ (i+1) +" "+ "details");
+     System.out.println("Name: ");
+      name[i] = sc.next();
+     System.out.println("Round 1 marks: ");
+      r1[i] = sc.nextInt();
+
+       System.out.println("Round 2 marks: ");
+      r2[i] = sc.nextInt();
+
+       System.out.println("Round 3 marks: ");
+      r3[i] = sc.nextInt();
+
+      total[i] = r1[i] + r2[i] + r3[i];
     }
-    static void assignRanks(Participant[] list) {
-        int rank = 1;
-        for (int i = 0; i < list.length; i++) {
-            if (i > 0) {
-                int previousTotal = calculateTotal(list[i - 1]);
-                int currentTotal = calculateTotal(list[i]);
-                if (previousTotal != currentTotal ||
-                    list[i - 1].timeTaken != list[i].timeTaken) {
-                    rank = i + 1;
-                }
-            }
-            System.out.println(
-                "Rank: " + rank +
-                " | ID: " + list[i].id +
-                " | Name: " + list[i].name +
-                " | Total Score: " + calculateTotal(list[i]) +
-                " | Time: " + list[i].timeTaken + " seconds"
-            );
+    for(int i = 0; i < n-1; i++){
+      for(int j = 0; j < n-1; j++){
+        if(total[i] < total[j+1]){
+          int t = total[j];
+          total[j] = total[j +1];
+          total[j +1] = t;
+
+          String tempName = names[j];
+          names[j] = names[j+1];
+          names[j+1] = tempName;
         }
+      }
     }
-    static void runRanking(Participant[] list) {
-        if (list == null || list.length == 0) {
-            System.out.println("No participants available.");
-            return;
-        }
-        sortParticipants(list);
-        System.out.println("\n===== FINAL LEADERBOARD =====");
-        assignRanks(list);
-    }
+     System.out.println("\n---Final Rank---");
+     for(int i =0; i<n; i++){
+        System.out.println("Rank" + (i+ 1) +":"+names[i] + "-" +total[i]);
+  
+     }
+      sc.close();
+      
+      }
 }
